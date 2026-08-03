@@ -25,12 +25,25 @@ class Station:
         name: Display name of the station.
         lat: Latitude of the station.
         lng: Longitude of the station.
+        bike_docks_available: Number of empty docks available for returning bikes.
+        bikes_available: Number of regular bikes available for rental.
+        ebikes_available: Number of e-bikes available for rental.
+        is_offline: Whether the station is currently offline.
+        is_valet: Whether the station is a valet station.
+        last_updated_ms: Time the station's availability was last updated, in
+            milliseconds since the Unix epoch.
     """
 
     id: str
     name: str
     lat: float
     lng: float
+    bike_docks_available: int
+    bikes_available: int
+    ebikes_available: int
+    is_offline: bool
+    is_valet: bool
+    last_updated_ms: int
 
 
 @dataclass
@@ -212,6 +225,12 @@ class Bixi:
                             lat
                             lng
                         }
+                        bikeDocksAvailable
+                        bikesAvailable
+                        ebikesAvailable
+                        isOffline
+                        isValet
+                        lastUpdatedMs
                         }
                     }
                 }
@@ -229,6 +248,12 @@ class Bixi:
                 name=s["stationName"],
                 lat=s["location"]["lat"],
                 lng=s["location"]["lng"],
+                bike_docks_available=s["bikeDocksAvailable"],
+                bikes_available=s["bikesAvailable"],
+                ebikes_available=s["ebikesAvailable"],
+                is_offline=s["isOffline"],
+                is_valet=s["isValet"],
+                last_updated_ms=s["lastUpdatedMs"],
             )
             for s in result["supply"]["stations"]
         ]
