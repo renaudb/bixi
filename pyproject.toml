@@ -52,7 +52,7 @@ fix = true
 select = ["E4", "E7", "E9", "F", "I"]
 
 [tool.pyright]
-include = [ "bixi/" ]
+include = [ "bixi/", "tests/" ]
 pythonVersion = "3.14"
 venvPath = "."
 venv = ".venv"

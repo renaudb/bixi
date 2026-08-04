@@ -10,7 +10,7 @@ repos:
     rev: v1.1.411
     hooks:
       - id: pyright
-        additional_dependencies: ["gql[requests]"]
+        additional_dependencies: ["gql[requests]", "pytest"]
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
